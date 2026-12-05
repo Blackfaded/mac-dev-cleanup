@@ -13,9 +13,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    defaults:
-      run:
-        working-directory: apps/cli
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
