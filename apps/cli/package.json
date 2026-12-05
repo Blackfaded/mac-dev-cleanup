@@ -25,7 +25,7 @@
     "format:write": "biome format --write .",
     "biome:fix": "biome check --write .",
     "install:lefthook": "lefthook install",
-    "prepack": "yarn build && cp ../../README.md ../../LICENSE .",
+    "prepack": "yarn build",
     "publish:npm": "gh workflow run publish.yml --ref main",
     "update:deps": "npx npm-check-updates -u -i"
   },

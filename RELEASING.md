@@ -10,7 +10,7 @@ Publish to npm from `main` only. Feature and fix branches go through pull reques
    npm run publish:npm
    ```
 
-   The command starts the workflow on GitHub's `main`; local changes are not published. The workflow uses npm Trusted Publishing and runs `npm publish` in `apps/cli`. The `prepack` script builds the CLI with the private core bundled and includes the repository README and license. Tests run in the regular CI workflow.
+   The command starts the workflow on GitHub's `main`; local changes are not published. The workflow uses npm Trusted Publishing and runs `npm publish` in `apps/cli`. The `prepack` script builds the CLI with the private core bundled. npm includes the README and license from `apps/cli`. Tests run in the regular CI workflow.
 4. **Verify the release.** Check that the publish run succeeded on the intended commit and that npm reports the expected version:
 
    ```bash
