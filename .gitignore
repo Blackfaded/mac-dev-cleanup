@@ -1,9 +1,5 @@
-node_modules/
-dist/
-coverage/
-*.tsbuildinfo
-.DS_Store
-.env*
-!.env.example
-artifacts/
+node_modules
+dist
 *.tgz
+coverage/
+artifacts/
