@@ -1,0 +1,41 @@
+{
+  "name": "mac-dev-cleanup",
+  "version": "1.0.1",
+  "license": "MIT",
+  "description": "Conservative interactive cleanup utility for macOS developer tools",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blackfaded/mac-dev-cleanup.git",
+    "directory": "apps/cli"
+  },
+  "type": "module",
+  "bin": {
+    "mac-dev-cleanup": "dist/index.js"
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "build": "vite build && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "lint": "biome lint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "ts-check": "tsc --noEmit",
+    "format:check": "biome format .",
+    "format:write": "biome format --write .",
+    "biome:fix": "biome check --write .",
+    "install:lefthook": "lefthook install",
+    "prepack": "yarn build",
+    "publish:npm": "gh workflow run publish.yml --ref main",
+    "update:deps": "npx npm-check-updates -u -i"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "8.8.1",
+    "commander": "15.1.0",
+    "ora": "10.0.0",
+    "string-width": "9.0.0"
+  },
+  "devDependencies": {
+    "@mac-cleanup/core": "*"
+  }
+}

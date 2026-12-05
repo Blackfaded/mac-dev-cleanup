@@ -1,50 +1,31 @@
 {
-	"name": "mac-dev-cleanup",
-	"version": "1.0.0",
-	"private": false,
-	"license": "MIT",
-	"description": "Conservative interactive cleanup utility for macOS developer tools",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/Blackfaded/mac-dev-cleanup.git"
-	},
-	"type": "module",
-	"bin": {
-		"mac-dev-cleanup": "dist/index.js"
-	},
-	"files": [
-		"dist"
-	],
-	"engines": {
-		"node": ">=26"
-	},
-	"scripts": {
-		"dev": "tsx src/index.ts",
-		"build": "tsc -p tsconfig.build.json && chmod +x dist/index.js",
-		"biome:fix": "biome check --fix --unsafe",
-		"lint": "biome lint",
-		"format:check": "biome format",
-		"commitlint": "commitlint",
-		"hooks:install": "lefthook install",
-		"prepack": "npm run build",
-		"publish:npm": "gh workflow run publish.yml --ref main",
-		"typecheck": "tsc --noEmit",
-		"test": "node --import tsx --test \"tests/**/*.test.ts\"",
-		"update:deps": "npx npm-check-updates -u -i"
-	},
-	"dependencies": {
-		"@inquirer/prompts": "8.8.1",
-		"commander": "15.1.0",
-		"ora": "10.0.0",
-		"string-width": "9.0.0"
-	},
-	"devDependencies": {
-		"@types/node": "26.6.11",
-		"@biomejs/biome": "2.6.10",
-		"@commitlint/cli": "21.3.0",
-		"@commitlint/config-conventional": "21.3.0",
-		"tsx": "4.23.15",
-		"typescript": "6.0.3",
-		"lefthook": "2.2.4"
-	}
+  "name": "mac-cleanup",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "packageManager": "yarn@1.22.22",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "test": "yarn workspaces run test",
+    "test:coverage": "yarn workspaces run test:coverage",
+    "ts-check": "yarn workspaces run ts-check",
+    "lint": "yarn workspaces run lint",
+    "format:check": "biome format .",
+    "format:write": "biome format --write .",
+    "biome:fix": "biome check --write .",
+    "install:lefthook": "lefthook install",
+    "update:deps": "npx npm-check-updates -u -i",
+    "update:deps:all": "yarn workspaces run update:deps"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.0",
+    "lefthook": "2.2.2",
+    "typescript": "6.0.3",
+    "tsx": "4.23.15",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
 }
