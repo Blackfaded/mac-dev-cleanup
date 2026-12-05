@@ -1,13 +1,17 @@
+glob_matcher: doublestar
+
 pre-commit:
   parallel: true
   commands:
-    lint:
-      run: yarn lint
+    cli:
+      glob: "apps/cli/**/*.{ts,tsx,mts,js,jsx}"
+      run: yarn workspace mac-dev-cleanup lint && yarn workspace mac-dev-cleanup ts-check
+    packages:
+      glob: "packages/**/*.{ts,tsx,mts,js,jsx}"
+      run: yarn workspace @mac-cleanup/core lint && yarn workspaces run ts-check
     format:
       run: yarn format:check
-
 commit-msg:
-  parallel: true
   commands:
     commitlint:
-      run: yarn commitlint --edit "$1"
+      run: yarn commitlint --edit "{1}"
